@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<title>Wiki Personnel</title>
+
+	<!-- Quill CSS -->
+	<link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+
+	<style>
+		body {
+			margin: 0;
+			font-family: Calibri;
+			color: rgba(85, 85, 85, 1);
+		}
+
+		button {
+			padding: 9px;
+			border: currentColor;
+			border-image: none;
+			background-color: rgb(238, 238, 238);
+			cursor: pointer;
+			margin-left: -5px;
+			color: rgba(85, 85, 85, 1);
+		}
+
+		input[type="text"] {
+			margin: 0px;
+			padding: 8px;
+			box-sizing: border-box;
+			border: 1px solid #eee;
+		}
+
+		textarea {
+			box-sizing: border-box;
+			border: 1px solid #eee;
+		}
+
+		::-webkit-scrollbar {
+			width: 14px;
+			height: 14px;
+			background: #e6e6e6;
+		}
+
+		::-webkit-scrollbar-thumb {
+			background: #bfb6a3;
+			border-radius: 7px;
+		}
+
+		::-webkit-scrollbar-thumb:hover {
+			background: #a39580;
+		}
+
+		img {
+			max-width: 100%;
+			height: auto;
+		}
+
+		/** SCROLL TO TOP **/
+		#myBtn {
+			display: none;
+			position: fixed;
+			bottom: 20px;
+			right: 30px;
+			z-index: 99;
+			border: none;
+			outline: none;
+			background-color: rgba(184, 184, 184, 1);
+			background-image: url('https://www.impressions-languedoc.eu/931-thickbox_default/fleche-haut.jpg');
+			color: white;
+			cursor: pointer;
+			padding: 10px 15px;
+			border-radius: 10px;
+			font-size: 18px;
+		}
+
+		#myBtn:hover {
+			background-color: #555;
+		}
+
+		/** FONCTION CATALOGUE **/
+		.flottant {
+			display: inline-block;
+			width: 33%;
+			vertical-align: top;
+		}
+
+		h5 {
+			margin-top: 5px;
+			margin-bottom: 0px;
+		}
+
+		.catLinks:hover {
+			color: rgba(23, 23, 23, 1);
+		}
+
+		.pad {
+			padding: 10px;
+		}
+
+		/** FONCTION RECHERCHER **/
+		#containerTrouve {
+			overflow: auto;
+			max-height: 500px;
+		}
+
+		#containerTrouve h3:hover {
+			color: rgba(23, 23, 23, 1);
+		}
+
+		/** QUILL EDITOR **/
+		#editor {
+			height: 300px;
+			background-color: #fff;
+		}
+
+		.ql-container {
+			font-family: Calibri;
+			font-size: 16px;
+		}
+
+		.ql-editor {
+			font-family: Calibri;
+			font-size: 16px;
+			line-height: 1.6;
+		}
+
+		/** PREVIEW **/
+		#preview {
+			margin-top: 20px;
+			padding: 15px;
+			background-color: #f9f9f9;
+			border: 1px solid #ddd;
+			border-radius: 4px;
+			min-height: 200px;
+		}
+
+		#preview h3 {
+			margin-top: 0;
+			color: rgba(85, 85, 85, 1);
+		}
+
+		#previewContent {
+			margin-top: 10px;
+		}
+
+		/** FONCTION AJOUTER **/
+		#survol {
+			position: absolute;
+			background-color: rgba(82, 82, 82, 1);
+			color: white;
+			width: 60%;
+			overflow: auto;
+			max-height: 100px;
+			z-index: 1000;
+		}
+
+		#listeSurvol li:hover {
+			text-decoration: underline;
+		}
+
+		#envoyer {
+			margin-top: 10px;
+		}
+
+		/** VOLET AFFICHER **/
+		#voletAfficher {
+			margin-bottom: 30px;
+			border-left: 1px solid #eee;
+		}
+
+		#afficheResultat {
+			padding-left: 30px;
+			font-family: Calibri;
+			font-size: 16px;
+			line-height: 1.6;
+		}
+
+		#containerRechercher {
+			padding-left: 30px;
+		}
+
+		#afficheCategorie {
+			margin-top: 30px;
+		}
+
+		#previewContent {
+			font-family: Calibri;
+			font-size: 16px;
+			line-height: 1.6;
+		}
+
+		/** BANDEAU SUPERIEUR **/
+		#titreWiki {
+			padding: 5px 5px 5px 30px;
+			display: inline-block;
+			width: 20%;
+			font-weight: bold;
+			cursor: pointer;
+		}
+
+		#fonctions {
+			padding: 5px;
+			display: inline-block;
+			width: 70%;
+			text-align: right;
+			font-size: 14px;
+		}
+
+		#fonctions ul {
+			margin: 0;
+			padding: 0;
+			display: inline-block;
+		}
+
+		#fonctions li {
+			margin: 0;
+			padding: 0;
+			display: inline-block;
+		}
+
+		.addOn:hover {
+			text-decoration: underline;
+			cursor: pointer;
+		}
+	</style>
+</head>
+
+<body>
+	<!-- Bandeau supérieur -->
+	<div id="bandeauSuperieur" style="width:100%;background-color:#eee;height:30px;margin-bottom:30px;">
+		<div id="titreWiki">Wiki Personnel</div>
+
+		<div id="fonctions">
+			<ul>
+				<li class="addOn" onclick="App.displayCatalog();">Catalogue</li>
+				<li>|</li>
+				<li onclick="App.addArticle();" class="addOn">Ajouter</li>
+				<li>|</li>
+				<li id="modifierArticle" style="color:rgba(184, 184, 184, 1);" class="addOn">Modifier</li>
+				<li>|</li>
+				<li id="supprimerArticle" style="color:rgba(184, 184, 184, 1);" class="addOn">Supprimer</li>
+			</ul>
+		</div>
+	</div>
+
+	<!-- Volet Rechercher -->
+	<div id="voletRechercher" style="display:inline-block;width:30%;padding:5px;border-right:2px #eee">
+		<div id="containerRechercher">
+			<div class="containerInput">
+				<input type="text" id="rechercher" style="width:65%" placeholder="Taper un mot.." />
+				<button id="boutonRechercher" style="width:100px;margin-left:5px;" onclick="App.handleSearch();">Rechercher</button>
+			</div>
+			<div id="containerTrouve"></div>
+		</div>
+	</div>
+
+	<!-- Container principal -->
+	<div id="containerDonnees" style="display:inline-block;width:60%;padding:5px;margin-left:15px;vertical-align:top;">
+
+		<!-- Volet Action (Ajouter/Modifier) -->
+		<div id="voletAction" style="display:none;">
+			<label>Titre</label>
+			<input type="text" style="width:100%;background-color:#eee;" id="titre" />
+
+			<label>Catégorie</label>
+			<input type="text" style="width:100%;background-color:#eee;" id="categorie" />
+			<div id="survol" style="display:none;">
+				<ul id="listeSurvol"></ul>
+			</div>
+
+			<label>Contenu</label>
+			<div id="editor"></div>
+
+			<div id="preview">
+				<h3 id="previewTitre">Prévisualisation</h3>
+				<div id="previewContent"></div>
+			</div>
+
+			<button id="envoyer">Envoyer</button>
+		</div>
+
+		<!-- Volet Afficher -->
+		<div id="voletAfficher" style="display:none;">
+			<div id="afficheResultat"></div>
+		</div>
+	</div>
+
+	<!-- Bouton scroll to top -->
+	<button onclick="document.body.scrollTop=0;document.documentElement.scrollTop=0;" id="myBtn" title="Retour en haut">&#11014;&#65039;</button>
+
+	<!-- Quill JS -->
+	<script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+
+	<!-- Modules JS -->
+	<script defer src="js/db.js"></script>
+	<script defer src="js/data.js"></script>
+	<script defer src="js/ui.js"></script>
+	<script defer src="js/app.js"></script>
+</body>
+</html>
